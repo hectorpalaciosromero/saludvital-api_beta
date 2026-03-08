@@ -1,0 +1,44 @@
+# ─────────────────────────────────────────────────
+# .dockerignore global — aplicado a todos los builds
+# con context: . en docker-compose.yml
+#
+# Evitar que la BUILD STAGE de Maven copie archivos
+# innecesarios, acelerando significativamente las
+# builds de cada microservicio.
+# ─────────────────────────────────────────────────
+
+# Directorios target de compilación previa (evitar subir JARs viejos)
+**/target/
+
+# Frontend — no es necesario para builds de backend
+Fronet-Salud-Micro/
+Frontend*/
+
+# Archivos de IDE y sistema operativo
+.idea/
+*.iml
+.vscode/
+*.DS_Store
+Thumbs.db
+
+# Git
+.git/
+.gitignore
+
+# Docker (evitar loop de contexto)
+**/Dockerfile
+docker-compose*.yml
+.dockerignore
+
+# Archivos de entorno (seguridad — no incluir en la imagen)
+.env
+*.env
+.env.example
+
+# Logs
+*.log
+logs/
+
+# Scripts locales y documentación
+*.md
+README*

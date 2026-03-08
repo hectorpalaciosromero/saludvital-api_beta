@@ -1,0 +1,105 @@
+####################################
+# MAVEN / JAVA — Multi-module Spring Boot 3
+####################################
+# Cubre target/ de TODOS los submódulos (auth, gateway, paciente, etc.)
+**/target/
+*.class
+*.jar
+!**/target/*.jar
+*.war
+*.ear
+*.nar
+
+####################################
+# SPRING BOOT
+####################################
+*.pid
+*.seed
+*.pid.lock
+spring-shell.log
+.mvn/timing.properties
+.mvn/wrapper/maven-wrapper.jar
+
+####################################
+# IDE — ECLIPSE / STS
+####################################
+.project
+.classpath
+.factorypath
+.settings/
+.springBeans
+.sts4-cache/
+.apt_generated
+.apt_generated_test
+
+####################################
+# IDE — INTELLIJ IDEA
+####################################
+.idea/
+*.iml
+*.iws
+*.ipr
+out/
+
+####################################
+# IDE — VS CODE
+####################################
+.vscode/
+
+####################################
+# OS FILES
+####################################
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini
+
+####################################
+# ENV / CONFIG SENSIBLE (Seguridad)
+####################################
+.env
+.env.*
+!.env.example
+application-local.properties
+application-local.yml
+*-secret.properties
+*-secret.yml
+
+####################################
+# LOGS
+####################################
+logs/
+*.log
+*.log.*
+
+####################################
+# DOCKER
+####################################
+# Solo ignoramos el override (configuraciones personales).
+# docker-compose.yml principal SÍ se sube a git.
+docker-compose.override.yml
+
+####################################
+# BASE DE DATOS LOCAL
+####################################
+*.db
+*.h2.mv.db
+*.h2.trace.db
+
+####################################
+# BUILD OUTPUTS
+####################################
+bin/
+build/
+dist/
+
+####################################
+# HERRAMIENTAS DE ANÁLISIS (Sonar, JaCoCo)
+####################################
+.sonar/
+.scannerwork/
+jacoco.exec

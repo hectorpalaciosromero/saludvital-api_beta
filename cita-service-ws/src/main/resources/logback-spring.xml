@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  logback-spring.xml — SaludVital :: cita-service-ws
+
+  Formato de log enriquecido con traceId y spanId de Micrometer Tracing.
+  Los valores %X{traceId} y %X{spanId} son inyectados automáticamente por
+  el bridge micrometer-tracing-bridge-otel al MDC (Mapped Diagnostic Context)
+  de SLF4J/Logback.
+
+  Cuando el circuito breaker o el retry actúan, los logs conservan el mismo
+  traceId que el request original, facilitando el diagnóstico en Zipkin.
+-->
+<configuration>
+
+  <!-- Leer el nombre del servicio desde Spring Environment -->
+  <springProperty name="APP_NAME" source="spring.application.name" defaultValue="cita-service-ws"/>
+
+  <!-- ── Pattern con traceId y spanId ────────────────────────────────────── -->
+  <!--  [SERVICE] [NIVEL] [traceId=xxx spanId=yyy] clase - mensaje             -->
+  <property name="LOG_PATTERN"
+            value="%d{yyyy-MM-dd HH:mm:ss.SSS} [${APP_NAME}] %highlight(%-5level) [%X{traceId:--},%X{spanId:--}] %logger{36} - %msg%n"/>
+
+  <!-- ── Appender consola ─────────────────────────────────────────────────── -->
+  <appender name="STDOUT" class="ch.qos.logback.core.ConsoleAppender">
+    <encoder>
+      <pattern>${LOG_PATTERN}</pattern>
+      <charset>UTF-8</charset>
+    </encoder>
+  </appender>
+
+  <!-- ── Niveles por paquete ──────────────────────────────────────────────── -->
+  <!-- Reducir ruido de Eureka/RabbitMQ/Hibernate -->
+  <logger name="com.netflix.eureka"         level="WARN"/>
+  <logger name="com.netflix.discovery"      level="WARN"/>
+  <logger name="org.springframework.amqp"   level="INFO"/>
+  <logger name="org.hibernate.SQL"          level="DEBUG"/>
+  <logger name="org.springframework.web"    level="INFO"/>
+  <!-- Resilience4j — mostrar apertura/cierre de circuitos -->
+  <logger name="io.github.resilience4j"     level="INFO"/>
+  <!-- Tracing — mostrar spans creados -->
+  <logger name="io.micrometer.tracing"      level="DEBUG"/>
+  <logger name="com.saludvital"             level="DEBUG"/>
+
+  <root level="INFO">
+    <appender-ref ref="STDOUT"/>
+  </root>
+
+</configuration>

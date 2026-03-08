@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
+         http://maven.apache.org/xsd/maven-4.0.0.xsd">
+
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-parent</artifactId>
+        <version>3.4.1</version>
+        <!-- lookup parent from repository -->
+        <relativePath/> 
+    </parent>
+
+    <groupId>org.saludvital</groupId>
+    <artifactId>backend-microservsaludvital</artifactId>
+    <version>1.0.0</version>
+    <packaging>pom</packaging>
+    
+    <properties>
+        <java.version>17</java.version>
+        <spring-cloud.version>2024.0.0</spring-cloud.version>
+        <resilience4j.version>2.2.0</resilience4j.version>
+        <!-- Tracing: versiones gestionadas por el BOM de Spring Boot 3.4.1 -->
+        <!-- micrometer-tracing 1.4.x, opentelemetry 1.43.x — no necesitan pinning -->
+    </properties>
+
+    <modules>
+        <module>saludvital-entity</module>
+        <module>auth-service-ws</module>
+        <module>medico-service-ws</module>
+        <module>paciente-service-ws</module>
+        <module>cita-service-ws</module>
+        <module>api-gateway</module>
+        <module>eureka-server</module>
+        <module>config-server</module>
+        <module>gestion-medicamentos-ws</module>
+        <module>notificaciones-service-ws</module>
+        <module>reportes-service-ws</module>
+    </modules>
+
+</project>
